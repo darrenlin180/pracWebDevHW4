@@ -4,13 +4,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const usersRouter = require('./routes'); // Import routes
 
-// Use the routes for a specific path
-app.use('/api/users', usersRouter);
+app.use('/routes', usersRouter);
 
 app.use(express.json());
+require('dotenv').config(); 
 
-// Replace <your_connection_string> with your actual MongoDB connection string
-const dbURI = 'mongodb+srv://darrenlin180_db_user:jfJeHr0Wz19RZG2d@cluster0.fykip5v.mongodb.net/?appName=Cluster0';
+const { MongoClient } = require('mongodb');
+const dbURI = process.env.MONGO_URI; 
+
 
 mongoose.connect(dbURI)
   .then(() => console.log('MongoDB connected successfully!'))
